@@ -36,7 +36,7 @@
       fraga: "Vad betyder urbanisering?",
       ratt: "Att allt fler människor flyttar till städer",
       fel: ["Att städer byggs om till jordbruksmark", "Att befolkningen i ett land minskar", "Att människor flyttar mellan länder"],
-      forklar: "Urbanisering är andelen som bor i städer som ökar. I Sverige skedde den snabbt under industrialiseringen." },
+      forklar: "Urbanisering betyder att andelen som bor i städer ökar. I Sverige skedde den snabbt under industrialiseringen." },
     { id: "geo6", amne: "geo", lgr22: "GE.7-9.1.4",
       fraga: "Vad visar en befolkningspyramid?",
       ratt: "Hur många som finns i varje ålder, uppdelat på kön",
@@ -75,8 +75,8 @@
     { id: "geo13", amne: "geo", lgr22: "GE.7-9.2.1",
       fraga: "Vad menas med att haven försuras?",
       ratt: "Havsvattnet tar upp koldioxid och blir surare",
-      fel: ["Havet värms upp och avdunstar snabbare", "Salt halten i havet ökar", "Havsbottnen höjs av sediment"],
-      forklar: "Koldioxid löses i vattnet och bildar svaga syror. Det försvårar för djur med kalk skal, som koraller och musslor." },
+      fel: ["Havet värms upp och avdunstar snabbare", "Salthalten i havet ökar", "Havsbottnen höjs av sediment"],
+      forklar: "Koldioxid löses i vattnet och bildar svaga syror. Det försvårar för djur med kalkskal, som koraller och musslor." },
     { id: "geo14", amne: "geo", lgr22: "GE.7-9.1.5",
       fraga: "I vilken världsdel bor flest människor?",
       ratt: "Asien",
@@ -353,7 +353,7 @@
     document.getElementById("hud-amne").textContent = S.amne === "blandat" ? "Blandat prov" : amneInfo.namn;
     document.getElementById("amnesmarke").textContent = amneInfo.namn;
     document.getElementById("rundtext").textContent = "Fråga " + (S.idx + 1) + " av " + S.val.length;
-    document.getElementById("stjarnor").textContent = S.ratt > 0 ? "★ " + S.ratt : "";
+    document.getElementById("stjarnor").textContent = S.ratt > 0 && S.lage !== "prov" ? "★ " + S.ratt : "";
     document.getElementById("fraga").textContent = f.fraga;
     document.getElementById("nasta").hidden = true;
     document.getElementById("nasta").textContent = S.last ? "Visa resultat" : "Nästa";
@@ -391,10 +391,10 @@
       knapp.classList.add("vald");
       knapp.setAttribute("aria-pressed", "true");
       S.ratt += rätt ? 1 : 0;
-      document.getElementById("stjarnor").textContent = "★ " + S.ratt;
+      /* a test shows no answer until the end: no star and the same sound whether right or wrong */
       document.getElementById("kottentext").textContent = "Svar sparat. Tryck Nästa för nästa fråga.";
       kottenByt("kotten-plats", "tanker", "kotten-svg");
-      ljud(rätt ? 660 : 400, 0.07, "triangle");
+      ljud(520, 0.07, "triangle");
       box.setAttribute("data-last", "1");
       document.getElementById("nasta").hidden = false;
       return;
